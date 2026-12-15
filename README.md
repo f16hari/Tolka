@@ -1,104 +1,218 @@
 <div align="center">
-  <img src="docs/icon.png" width="108" alt="Tolka waveform icon">
-  <h1>Tolka</h1>
-  <p><strong>Follow a meeting in English. Read the original language alongside it.</strong></p>
-  <p>Native macOS · Apple silicon · 99 spoken language options · Offline after setup</p>
-  <p><a href="#install">Install</a> &nbsp; · &nbsp; <a href="#first-call">First call</a> &nbsp; · &nbsp; <a href="#how-it-works">Architecture</a> &nbsp; · &nbsp; <a href="docs/languages.md">Extend languages</a> &nbsp; · &nbsp; <a href="CONTRIBUTING.md">Contribute</a></p>
-  <img src="docs/captions.png" width="792" alt="Tolka showing an English translation with Swedish originals, two speakers and timestamps in a scripted preview">
+
+<img src="docs/icon.png" width="112" alt="Tolka icon">
+
+# Tolka
+
+**Follow meetings in English, with live captions on your Mac.**
+
+See the original words under each translation and keep track of who’s speaking, even with headphones on.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-6366F1.svg)](LICENSE)
+![Platform: macOS 15+](https://img.shields.io/badge/platform-macOS%2015%2B-10B981.svg)
+![Built with SwiftUI](https://img.shields.io/badge/built%20with-SwiftUI-F05138.svg)
+![Apple silicon: arm64](https://img.shields.io/badge/Apple%20silicon-arm64-47848F.svg)
+
+<img src="docs/preview.png" alt="Tolka displaying English captions, Swedish originals and two numbered speakers in a sample conversation" width="860">
+
 </div>
 
-Tolka started with a Swedish team meeting. You hear a question, catch most of the words, and miss the one that tells you whether a report is due **before** lunch or **after** it. Tolka keeps the translation and the original together so you can check that word without leaving the call.
+---
 
-- **Listen through headphones.** Select Mac audio for a Teams, Zoom, or browser call. Choose Microphone when you’re in the room.
-- **See who spoke.** Optional speaker matching gives a returning voice the same color and number. Labels start over each session.
-- **Keep the call in view.** Pin the caption window, shrink it to a strip, change the text size, or scroll back and jump to the latest line.
-- **Work offline.** The app runs on your Mac without an account, API key, or meeting bot.
+## Why?
+
+Someone asks, *“Kan du skicka rapporten till mig före lunch?”* You catch “report” and “lunch”,
+but was that **before** lunch or **after**? By the time you look up *före*, the meeting has moved on.
+
+**Tolka** puts “Can you send me the report **before lunch**?” above the Swedish sentence.
+You can answer the question now and pick up a new word along the way.
+
+## Features
+
+| | |
+|---|---|
+| 🎧 **Meeting audio** | Caption Teams, Zoom or browser calls directly from Mac audio, even when you’re wearing headphones. |
+| 🎙️ **In the room** | Switch to the default microphone for face-to-face conversations. |
+| 🌍 **99 spoken languages** | Search for the language you hear. Translate it into English or read captions in the same language. |
+| 💬 **Bilingual captions** | Keep the original sentence under the translation, or hide it with one click. |
+| 👥 **Speaker diarization** | Follow returning voices by colour and number, such as **Speaker 1** and **Speaker 2**. |
+| 📌 **Compact mode** | Pin a small caption window above your call and adjust the text size. |
+| ⏱️ **Catch up** | Scroll back through timestamped lines, copy the conversation or jump to the latest words. |
+| 🔒 **Offline after setup** | Speech recognition, translation and speaker matching run on your Mac. No account, API key or meeting bot required. |
 
 ## Install
 
-You need an **Apple silicon Mac**, **macOS 15 or later**, and **Xcode 16 or newer** or equivalent Command Line Tools with Swift 6 and the macOS 15 SDK. The first build fetches about 700 MB. Allow roughly 3 GB of free space for the build and installed app.
+You’ll need an **Apple silicon Mac** running **macOS 15 or later** and **Xcode 16+** or equivalent
+Command Line Tools with Swift 6 and the macOS 15 SDK. If you need the tools, run
+`xcode-select --install` first.
 
-Open Terminal. If you need the developer tools, run `xcode-select --install` and finish the installer first. Then run the commands below.
-
-If you [download the source ZIP](https://github.com/f16hari/Tolka/archive/refs/heads/main.zip), extract it, open Terminal in the folder containing this README, and skip the first two commands.
-
-```sh
+```bash
 git clone https://github.com/f16hari/Tolka.git
 cd Tolka
 make install
+```
+
+The installer downloads about 700 MB, checks the [SHA-256 digests](Scripts/dependencies.txt),
+builds the app and installs it in `~/Applications`. Allow roughly 3 GB of free space.
+You won’t need Homebrew or administrator access.
+
+Open **Tolka** from Spotlight with <kbd>⌘</kbd>+<kbd>Space</kbd>, or launch it from Terminal.
+
+```bash
 open "$HOME/Applications/Tolka.app"
 ```
 
-The installer verifies [pinned downloads](Scripts/dependencies.txt) with SHA-256, builds the native engine, and signs the app locally. It needs no administrator privileges or Homebrew. For a test run without installing, use `make run`.
+Prefer a [source ZIP](https://github.com/f16hari/Tolka/archive/refs/heads/main.zip)?
+Extract it, open Terminal in the extracted folder and run `make install`.
 
-<details>
-<summary>Updates, removal, and build details</summary>
+### Update
 
-Quit Tolka and move the previous copy out of `~/Applications` before running `make install` again. The installer refuses to overwrite an existing app. macOS may request audio permissions again after a rebuild.
+Quit Tolka and move the old copy out of `~/Applications`. The installer won’t overwrite it.
+Run the update from your cloned folder.
 
-To remove Tolka, quit it and move the app to Trash. The source folder’s hidden `.build` directory holds downloads and intermediate files. You can remove the source folder once you have installed the app. Your installed copy contains the models it needs.
+```bash
+git pull --ff-only
+make install
+```
 
-This is a source distribution. A locally signed app is intended for its build machine. See the [release checklist](CONTRIBUTING.md#before-a-release) before distributing binaries.
-</details>
+macOS may ask for audio permission again after a rebuild.
 
-## First call
+### Uninstall
 
-![The Tolka home window with Swedish and English selectors, Mac audio, speaker matching, and Start captions](docs/home.png)
+Quit Tolka and move `~/Applications/Tolka.app` to Trash. The source folder contains the
+`.build` cache. You can delete that folder too if you no longer need the code.
 
-1. Choose **Preview a conversation** to explore the controls. This silent, scripted example uses no microphone or Mac audio. Close the preview when you’re ready.
-2. Click **Swedish** to search for the language being spoken. Choose **English** for translation or **Original** for captions in the same language. English input uses transcription.
-3. Select the input and set **Speakers** before starting. Mac audio includes **all playing apps**. It normally omits your own microphone, so mute unrelated media.
-4. Click **Start captions**. Grant the requested permission for your chosen source. Expect a short delay while speech accumulates. A **Draft** may change as more words arrive.
-5. Click **Stop captions** to finish the last phrase. Copy anything you need before clearing, restarting, or closing the window.
+## Usage
 
-> **Using Tolka with others**  
-> Check that participants and your workplace are comfortable with live transcription and optional speaker matching. When sharing your screen, share the meeting or presentation window if you want to keep captions private.
+1. Open Tolka and click **Preview a conversation** to try a silent example without granting audio access.
+2. Close the preview. Click **Swedish** to pick the spoken language, then **English** for translation or **Original** for transcription.
+3. Choose **Mac audio** for a call or **Microphone** for the room. Leave **Speakers** on for anonymous labels.
+4. Click **Start captions** and allow access when macOS asks. The first words take a few seconds. A **Draft** can change as the speaker continues.
+5. Click **Stop captions** to finish the last phrase. Copy anything you want to keep before starting again.
 
-### Keep the captions beside your meeting
+<p align="center"><img src="docs/compact.png" width="660" alt="Compact mode with English and Swedish captions for two speakers"></p>
 
-<p align="center"><img src="docs/compact.png" width="660" alt="Compact mode with two short bilingual turns and an accessible stop button"></p>
+| Action | How |
+|---|---|
+| Start or stop captions | <kbd>⌘</kbd>+<kbd>Return</kbd> |
+| Switch between compact and full size | <kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>M</kbd> |
+| Change text size or pinning | <kbd>⌘</kbd>+<kbd>,</kbd> |
+| Clear a stopped session | <kbd>⌘</kbd>+<kbd>K</kbd> and confirm |
+| Show or hide the second line | Click **Original** above the captions |
+| Copy recent captions | Click the copy icon in the full window |
+| Resume automatic scrolling | Click **Jump to latest** |
 
-| Control | What it does |
-| --- | --- |
-| ⌘ Return | Start or stop the session |
-| ⇧ ⌘ M | Switch between the full window and compact captions |
-| ⌘ , | Change text size, original text visibility, and pinning |
-| ⌘ K | Clear a stopped session after confirmation |
-| Original | Show or hide the second line of a translation |
-| Copy | Copy retained captions, speaker labels when enabled, and elapsed times |
-| Jump to latest | Resume automatic scrolling after reading earlier lines |
+> Share just the presentation window to keep captions off your shared screen.
 
 ## How it works
 
-![Mac audio or microphone passes through speech detection, optional voice grouping and Whisper before SwiftUI renders captions](docs/architecture.svg)
+![Mac audio or microphone input passes through speech detection, optional voice grouping and Whisper before SwiftUI renders captions](docs/architecture.svg)
 
-[Capture](Sources/Capture.swift) sends mono samples to the [speech segmenter](Sources/Engine.swift). It resamples to 16 kHz, uses Silero to find speech, and asks the optional [speaker tracker](Sources/Voices.swift) to check for changes of voice. A separate serial worker calls [Whisper](https://github.com/openai/whisper) through [whisper.cpp](https://github.com/ggml-org/whisper.cpp). SwiftUI replaces each draft in place and adds original text when the final pass finishes.
+- **Core Audio** captures playback from your Mac. **AVAudioEngine** handles microphone input.
+- **Silero VAD** finds speech and pauses. With **Speakers** on, **ERes2Net** compares voices within the session.
+- **Whisper** translates speech into English. Once a phrase ends, a second pass adds the original sentence.
+- **SwiftUI** updates each draft in place, keeping the timestamp and speaker label beside the words.
 
-**What stays on the Mac** — Tolka holds audio buffers, temporary voice comparisons, and up to 180 recent caption turns in memory. It writes no meeting recordings or transcript files. It remembers display and language preferences. Copying sends text to the system clipboard, where other software or clipboard sync may retain it. See [data flow and dependencies](docs/architecture.md).
+```text
+Sources/
+├── App.swift          # Window, menus and keyboard shortcuts
+├── Capture.swift      # Mac audio and microphone
+├── Engine.swift       # Resampling, speech detection and Whisper
+├── Voices.swift       # Speaker changes and anonymous labels
+├── Language.swift     # Language search and translation modes
+├── Session.swift      # Session state and silent preview
+├── Transcript.swift   # Caption rows and scrolling
+└── Design.swift       # Waveform, controls and language picker
+```
 
-**What to double-check** — Short replies, similar voices, and interruptions can cause missed or incorrect labels. A number is a voice estimate, never a verified identity. Names, numbers, and technical terms are worth checking against the audio. Recognition quality varies by language. The language picker lists model options, not a quality guarantee.
+See the [architecture guide](docs/architecture.md) for the processing queues, model versions and data flow.
+
+## Privacy & security
+
+- **Mac audio includes every playing app.** Pause unrelated media. Your own microphone is usually absent from this feed.
+- **Audio stays on your Mac.** Tolka writes no meeting recordings or transcript files. It remembers your display and language preferences.
+- **Speaker labels reset each session.** The app compares voices without assigning names or keeping a voice database.
+- **The window holds up to 180 recent turns.** Clearing, restarting or closing it removes them. Text you copy may remain on the system clipboard or sync to other devices.
+
+Check that participants and your workplace are comfortable with transcription and speaker matching.
+Please report security concerns [privately](SECURITY.md).
 
 ## Troubleshooting
 
-| Symptom | Try this |
-| --- | --- |
-| I hear the call but see no audio | Select Mac audio. Check **System Settings → Privacy & Security → Screen & System Audio Recording** for Tolka, then quit and reopen it. The setting name varies by macOS version. |
-| People in the room are missing | Stop and start a new session with **Microphone**. Check **Privacy & Security → Microphone** and the default input under Sound. |
-| The language selector is unavailable | Stop captions, then choose **New session**. Copy needed lines first. |
-| Speakers merge or split | Treat labels as approximate. Disable **Speakers** before starting when people talk over each other frequently. |
-| A download fails verification | Check the network and retry. Compare the upstream release with the pinned digest before updating it. Keep verification enabled. |
-| Another target language is missing | Whisper translates into English. Follow the [language guide](docs/languages.md) to add another translation backend. |
+<details>
+<summary><b>I can hear the meeting, but Tolka says “No audio detected”</b></summary>
 
-## Build on Tolka
+Check that you selected **Mac audio** on the [start screen](docs/home.png). Open
+**System Settings → Privacy & Security → Screen & System Audio Recording**, enable Tolka,
+then quit and reopen it. The setting name varies by macOS version.
+</details>
 
-```sh
-make build        # creates .build/Tolka.app
-make test         # checks languages, session state, audio processing and model loading
-make screenshots  # renders the scripted example into docs/ on a logged-in Mac
+<details>
+<summary><b>People in the room are missing from the captions</b></summary>
+
+Stop captions and choose **New session → Microphone**. Check **Privacy & Security → Microphone**
+and the default input in **System Settings → Sound**.
+</details>
+
+<details>
+<summary><b>I can’t change the spoken language or input</b></summary>
+
+Copy any lines you need, stop captions and choose **New session**. Set the input, language
+and speaker option before starting again.
+</details>
+
+<details>
+<summary><b>Two people have the same speaker number</b></summary>
+
+Similar voices, short replies and overlapping speech can confuse speaker matching.
+Labels are estimates. If they’re distracting, turn off **Speakers** before the next session.
+</details>
+
+<details>
+<summary><b>A download fails verification</b></summary>
+
+Check your connection and retry. If the error persists, compare the upstream release with
+the [pinned digest](Scripts/dependencies.txt) and open an issue. Keep verification enabled.
+</details>
+
+## FAQ
+
+**Can I translate into a language other than English?** Whisper translates into English.
+Choose **Original** to transcribe any supported input in its own language. The
+[language guide](docs/languages.md) explains how to add another translation backend.
+
+**Does Tolka join the meeting?** No. It listens to audio playing on your Mac, so you can use
+it with a desktop client or a browser.
+
+**Is it an Electron app?** No. Tolka is a native macOS app built with Swift and SwiftUI.
+It uses Metal when available and can run inference on the CPU.
+
+**How accurate is it?** Quality varies with the language, background noise and speakers.
+Double-check names, numbers and technical terms. Choose the spoken language that best matches the conversation.
+
+## Contributing
+
+Issues and pull requests are welcome. Run the developer commands from the project folder.
+
+```bash
+make run          # Build and launch without installing
+make test         # Check language routing, session state, audio processing and models
+make screenshots  # Render the scripted preview on a logged-in Mac
+xcrun swift Scripts/Preview.swift  # Rebuild the README banner
 ```
 
-Start with [the contributor guide](CONTRIBUTING.md) for a code map, local checks and a release checklist. The [language guide](docs/languages.md) walks through adding a search alias, switching the speech model, and extending translation targets. Private reports belong in the [security process](SECURITY.md).
+Start with the [contributor guide](CONTRIBUTING.md) or try [adding a language search alias](docs/languages.md#add-a-native-language-search-term).
+Use synthetic examples in screenshots and bug reports.
 
-## License and credits
+## License
 
-Tolka’s original code and artwork use the [MIT license](LICENSE). The models and libraries have [separate notices](Licenses/). Built with [Whisper](https://github.com/openai/whisper), [whisper.cpp](https://github.com/ggml-org/whisper.cpp), [Silero VAD](https://github.com/snakers4/silero-vad), [3D-Speaker](https://github.com/modelscope/3D-Speaker), [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), and [ONNX Runtime](https://github.com/microsoft/onnxruntime).
+[MIT](LICENSE) for Tolka’s code and artwork. The models and libraries have [separate notices](Licenses/).
+
+---
+
+<sub>Built with <a href="https://github.com/openai/whisper">Whisper</a>,
+<a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a>,
+<a href="https://github.com/snakers4/silero-vad">Silero VAD</a>,
+<a href="https://github.com/modelscope/3D-Speaker">3D-Speaker</a>,
+<a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a> and
+<a href="https://github.com/microsoft/onnxruntime">ONNX Runtime</a>.</sub>
