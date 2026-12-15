@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Tolka, two voices in a speech bubble">
+  <defs>
+    <linearGradient id="night" x2=".8" y2="1">
+      <stop stop-color="#343658"/><stop offset=".58" stop-color="#191b32"/><stop offset="1" stop-color="#101326"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#7777A2"/><stop offset=".5" stop-color="#3F4167"/><stop offset="1" stop-color="#242642"/>
+    </linearGradient>
+    <linearGradient id="sound" x1=".09" x2="1" y1=".23" y2=".53">
+      <stop stop-color="#BC95FF"/><stop offset=".36" stop-color="#9997FF"/><stop offset=".64" stop-color="#61C6FF"/><stop offset="1" stop-color="#70F3D0"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".27" y2="1">
+      <stop stop-color="white" stop-opacity=".65"/><stop offset=".6" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="44"/></filter>
+    <path id="shape" d="M512 100C697 100 785 100 855 169S924 327 924 512 924 785 855 855 697 924 512 924 239 924 169 855 100 697 100 512 100 239 169 169 327 100 512 100Z"/>
+    <path id="voice" d="M244 427a43 43 0 0 1 86 0v103a43 43 0 0 1-86 0Z
+      M356 346a43 43 0 0 1 86 0v271q0 26-17 43l-53 53q-16 16-16-9Z
+      M468 431a43 43 0 0 1 86 0v123a43 43 0 0 1-86 0Z
+      M580 341a43 43 0 0 1 86 0v235a43 43 0 0 1-86 0Z
+      M692 383a43 43 0 0 1 86 0v97a43 43 0 0 1-86 0Z"/>
+  </defs>
+  <use href="#shape" fill="url(#night)" stroke="url(#rim)" stroke-width="7"/>
+  <g transform="translate(0 26) rotate(-5 512 512)">
+    <use href="#voice" fill="url(#sound)" opacity=".37" filter="url(#glow)"/>
+    <use href="#voice" fill="url(#sound)" stroke="url(#glass)" stroke-width="4"/>
+  </g>
+</svg>
